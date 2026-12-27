@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OCB_SettingsCategory>Odyssey-Chemfuel Bridge</OCB_SettingsCategory>
+  <OCB_ConsumptionPriority>Fuel consumption priority</OCB_ConsumptionPriority>
+  <OCB_Priority_PipeFirst>Pipe network first</OCB_Priority_PipeFirst>
+  <OCB_Priority_PhysicalTanksFirst>Physical tanks first</OCB_Priority_PhysicalTanksFirst>
+  <OCB_Priority_Proportional>Proportional across both pools</OCB_Priority_Proportional>
+  <OCB_IncludeMapWide>Include map-wide connected pipe storages</OCB_IncludeMapWide>
+  <OCB_IncludeMapWideDesc>When disabled, only counts VCHE_ChemfuelNet storages standing on valid gravship substructure. When enabled, counts all storages on the connected map pipe network.</OCB_IncludeMapWideDesc>
+  <OCB_AtomicConsumption>Atomic fuel consumption</OCB_AtomicConsumption>
+  <OCB_AtomicConsumptionDesc>Refuse partial fuel draining if combined physical and pipe fuel cannot cover the launch cost.</OCB_AtomicConsumptionDesc>
+  <OCB_MigrateLegacyFuel>Migrate legacy tank &lt;fuel&gt; XML on load</OCB_MigrateLegacyFuel>
+  <OCB_MigrateLegacyFuelDesc>One-way LoadingVars import strictly for vanilla ChemfuelTank and LargeChemfuelTank. Never writes tags during saving or on unrelated PipeSystem storages.</OCB_MigrateLegacyFuelDesc>
+  <OCB_VerboseLogging>Verbose diagnostic logging</OCB_VerboseLogging>
+</LanguageData>

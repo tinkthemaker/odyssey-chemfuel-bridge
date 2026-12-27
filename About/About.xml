@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Odyssey-Chemfuel Network Bridge</name>
+  <author>tinkthemaker</author>
+  <packageId>tinkthemaker.odysseychemfuelbridge</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Clean-room RimWorld 1.7 bridge letting Odyssey gravship engines read and draw fuel from both vanilla/modded chemfuel tanks (preserving CompRefuelable and GravTech tanks) and connected Vanilla Chemfuel Expanded pipe networks (VCHE_ChemfuelNet), with zero PipeSystem save pollution.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Odyssey</packageId>
+      <displayName>Odyssey</displayName>
+    </li>
+    <li>
+      <packageId>VanillaExpanded.VChemfuelE</displayName>
+      <displayName>Vanilla Chemfuel Expanded</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2792917473</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>VanillaExpanded.VChemfuelE</li>
+    <li>als.gravtech</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>bulldog.vanillachemfuelexpandedodysseypatch</li>
+  </incompatibleWith>
+</ModMetaData>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OdysseyChemfuelBridge</AssemblyName>
+    <RootNamespace>OdysseyChemfuelBridge</RootNamespace>
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldRefVersion)" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="Krafs.Publicizer" Version="$(PublicizerVersion)">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Publicize Include="Assembly-CSharp" />
+    <ProjectReference Include="..\OdysseyChemfuelBridge.Core\OdysseyChemfuelBridge.Core.csproj" />
+  </ItemGroup>
+</Project>

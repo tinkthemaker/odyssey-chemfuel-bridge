@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Strictly additive: preserves CompProperties_Refuelable and all third-party comps. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="GravEngine"]/comps</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="GravEngine"]/comps/li[@Class="OdysseyChemfuelBridge.CompProperties_GravPipeBridge"]</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="GravEngine"]/comps</xpath>
+        <value>
+          <li Class="OdysseyChemfuelBridge.CompProperties_GravPipeBridge" />
+        </value>
+      </nomatch>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="GravEngine"]</xpath>
+      <value>
+        <comps>
+          <li Class="OdysseyChemfuelBridge.CompProperties_GravPipeBridge" />
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- Scoped one-way LoadingVars-only legacy <fuel> importer on vanilla chemfuel tanks. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ChemfuelTank" or defName="LargeChemfuelTank"]/comps</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="ChemfuelTank" or defName="LargeChemfuelTank"]/comps/li[@Class="OdysseyChemfuelBridge.CompProperties_LegacyTankMigrator"]</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ChemfuelTank" or defName="LargeChemfuelTank"]/comps</xpath>
+        <value>
+          <li Class="OdysseyChemfuelBridge.CompProperties_LegacyTankMigrator" />
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+</Patch>
