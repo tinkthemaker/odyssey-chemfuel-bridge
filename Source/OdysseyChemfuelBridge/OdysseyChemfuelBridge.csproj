@@ -13,4 +13,27 @@
     <Publicize Include="Assembly-CSharp" />
     <ProjectReference Include="..\OdysseyChemfuelBridge.Core\OdysseyChemfuelBridge.Core.csproj" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <RimWorldModsDir Condition="'$(RimWorldModsDir)' == ''">$(RIMWORLD_MODS_DIR)</RimWorldModsDir>
+    <ModSrcDir>$(MSBuildProjectDirectory)\..\..</ModSrcDir>
+    <ModDeployDir>$(RimWorldModsDir)\OdysseyChemfuelBridge</ModDeployDir>
+  </PropertyGroup>
+
+  <Target Name="DeployToRimWorld" AfterTargets="Build" Condition="'$(SkipRimWorldDeploy)' != 'true' and '$(RimWorldModsDir)' != '' and Exists('$(RimWorldModsDir)')">
+    <ItemGroup>
+      <_OCBAbout Include="$(ModSrcDir)\About\**\*.*" />
+      <_OCBPatches Include="$(ModSrcDir)\Patches\**\*.*" />
+      <_OCBLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_OCBAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
+      <_OCBLoad Include="$(ModSrcDir)\LoadFolders.xml" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <Copy SourceFiles="@(_OCBAbout)" DestinationFiles="@(_OCBAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_OCBPatches)" DestinationFiles="@(_OCBPatches->'$(ModDeployDir)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_OCBLang)" DestinationFiles="@(_OCBLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_OCBAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
+    <Copy SourceFiles="@(_OCBLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="[Odyssey-Chemfuel Bridge] deployed to $(ModDeployDir)" />
+  </Target>
 </Project>
