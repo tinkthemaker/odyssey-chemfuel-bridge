@@ -1,21 +1,22 @@
 # Odyssey–Chemfuel Network Bridge
 
-Clean-room RimWorld **1.7** (`.NET 10` / Waylith) bridge connecting **Vanilla Chemfuel Expanded** (`VCHE_ChemfuelNet`) pipe storages with **Odyssey**'s `Building_GravEngine` — without stripping `CompRefuelable` from vanilla or modded gravship tanks (including `GravTech`'s 2,500-capacity tank) and without polluting unrelated `PipeSystem` saves.
+Connects **Vanilla Chemfuel Expanded** pipe networks to **Odyssey** gravship engines for RimWorld 1.7.
 
-## Features
-- **Dual-pool fuel aggregation (`TotalFuel` & `MaxFuel`):** Sums both linked `CompRefuelable` tanks and eligible `VCHE_ChemfuelNet` storages with `thingIDNumber` double-count exclusion.
-- **Non-destructive `ConsumeFuel(PlanetTile)`:** Zero `return false` overrides, zero direct `cooldownCompleteTick` mutation, and atomic shortfall protection.
-- **Configurable consumption priority:** `PipeFirst` (default), `PhysicalTanksFirst`, or `Proportional`, plus optional map-wide vs. gravship-footprint pipe filtering.
-- **Additive XML patches:** Preserves `CompProperties_Refuelable` and third-party comps on `ChemfuelTank` and `LargeChemfuelTank` so manual hauling (`Haul Smarter` / vanilla) continues working and removing the mod mid-save preserves tank fuel.
-- **Scoped legacy save migration:** Imports `<fuel>` only during `LoadSaveMode.LoadingVars` on `ChemfuelTank` and `LargeChemfuelTank` — zero stray tags written to `Helixien`, `NutrientPaste`, `Deepchem`, or empty storages.
-- **Zero tick overhead** and **zero hard assembly references** to `VEF.dll` / `PipeSystem.dll`.
+## What it does
+- Shared fuel pool: Gravship engines count and draw fuel from both physical chemfuel tanks (including modded tanks like GravTech) and connected chemfuel pipe storages, without double-counting.
+- Configurable draw priority: Pick pipe network first (default), physical tanks first, or proportional draw in mod settings. Optionally allow map-wide pipe storages instead of only tanks sitting on gravship substructure.
+- Safe for normal hauling and mid-save removal: Regular and modded chemfuel tanks keep their normal refuelling behavior, so colonist hauling keeps working and removing the mod leaves tank fuel intact.
+- Legacy tank migration: Imports older saved fuel values on vanilla chemfuel tanks on load without touching unrelated pipe networks.
 
-## Building & Testing
+## Build & Test
 ```powershell
-dotnet build Source/OdysseyChemfuelBridge.sln -c Release
-dotnet test Source/OdysseyChemfuelBridge.sln -c Release
+dotnet build Source/OdysseyChemfuelBridge.slnx -c Release
+dotnet test Source/OdysseyChemfuelBridge.slnx -c Release
 ```
-Local RimWorld deployment is strictly opt-in (`-p:SkipRimWorldDeploy=false -p:RimWorldModsDir=...`).
+Opt-in RimWorld deployment:
+```powershell
+dotnet build Source/OdysseyChemfuelBridge.slnx -c Release -p:SkipRimWorldDeploy=false -p:RimWorldModsDir="D:/SteamLibrary/steamapps/common/RimWorld/Mods"
+```
 
 ## License
 MIT

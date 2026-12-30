@@ -7,7 +7,13 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Clean-room RimWorld 1.7 bridge letting Odyssey gravship engines read and draw fuel from both vanilla/modded chemfuel tanks (preserving CompRefuelable and GravTech tanks) and connected Vanilla Chemfuel Expanded pipe networks (VCHE_ChemfuelNet), with zero PipeSystem save pollution.</description>
+  <description>Connects Vanilla Chemfuel Expanded pipe networks to Odyssey gravship engines for RimWorld 1.7.
+
+- Shared fuel pool: Gravship engines read and draw fuel from both regular chemfuel tanks (including modded tanks like GravTech) and connected Vanilla Chemfuel Expanded pipe storages.
+- Draw priority: Choose pipe network first (default), physical tanks first, or proportional draw in mod settings. You can also allow map-wide pipe storages instead of only tanks on gravship substructure.
+- Safe on existing saves: Regular tank refuelling and hauling keep working normally, and removing the mod mid-save leaves stored fuel in your tanks. Legacy fuel values on vanilla chemfuel tanks are migrated automatically on load.
+
+Requires Harmony, Odyssey, and Vanilla Chemfuel Expanded.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
