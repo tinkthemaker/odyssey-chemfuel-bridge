@@ -25,13 +25,15 @@
       <_OCBAbout Include="$(ModSrcDir)\About\**\*.*" />
       <_OCBPatches Include="$(ModSrcDir)\Patches\**\*.*" />
       <_OCBLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_OCBTex Include="$(ModSrcDir)\Textures\**\*.*" />
       <_OCBAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
       <_OCBLoad Include="$(ModSrcDir)\LoadFolders.xml" />
     </ItemGroup>
-    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\Textures;$(ModDeployDir)\1.7" />
     <Copy SourceFiles="@(_OCBAbout)" DestinationFiles="@(_OCBAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(_OCBPatches)" DestinationFiles="@(_OCBPatches->'$(ModDeployDir)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_OCBLang)" DestinationFiles="@(_OCBLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_OCBTex)" DestinationFiles="@(_OCBTex->'$(ModDeployDir)\Textures\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_OCBAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
     <Copy SourceFiles="@(_OCBLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="[Odyssey-Chemfuel Bridge] deployed to $(ModDeployDir)" />

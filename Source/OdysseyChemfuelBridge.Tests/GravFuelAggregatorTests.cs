@@ -138,5 +138,32 @@ namespace OdysseyChemfuelBridge.Tests
             Assert.False(LegacyMigrationGuard.ShouldMigrateLegacyFuel(true, "ChemfuelTank", false, 120f)); // No node!
             Assert.False(LegacyMigrationGuard.ShouldMigrateLegacyFuel(true, "ChemfuelTank", true, 0f));    // Empty!
         }
+
+        [Fact]
+        public void PlanTankTopUp_FillsInOrderUpToPipeAvailableAndSanitizesBadValues()
+        {
+            TankTopUpPlan plan = GravFuelAggregator.PlanTankTopUp(new[] { 100f, -5f, float.NaN, 250f, 300f }, pipeAvailable: 300f);
+            Assert.Equal(300f, plan.TotalTransfer, 3);
+            Assert.Equal(100f, plan.Transfers[0], 3);
+            Assert.Equal(0f, plan.Transfers[1], 3);
+            Assert.Equal(0f, plan.Transfers[2], 3);
+            Assert.Equal(200f, plan.Transfers[3], 3);
+            Assert.Equal(0f, plan.Transfers[4], 3);
+
+            TankTopUpPlan empty = GravFuelAggregator.PlanTankTopUp(new[] { 100f }, pipeAvailable: 0f);
+            Assert.Equal(0f, empty.TotalTransfer, 3);
+        }
+
+        [Fact]
+        public void OverrideResolvers_RespectGlobalFallbackAndValidOverrides()
+        {
+            Assert.Equal(ConsumptionPriority.Proportional, GravFuelAggregator.ResolvePriority(-1, ConsumptionPriority.Proportional));
+            Assert.Equal(ConsumptionPriority.PhysicalTanksFirst, GravFuelAggregator.ResolvePriority(1, ConsumptionPriority.PipeFirst));
+            Assert.Equal(ConsumptionPriority.PipeFirst, GravFuelAggregator.ResolvePriority(99, ConsumptionPriority.PipeFirst));
+
+            Assert.True(GravFuelAggregator.ResolveIncludeMapWide(-1, true));
+            Assert.False(GravFuelAggregator.ResolveIncludeMapWide(0, true));
+            Assert.True(GravFuelAggregator.ResolveIncludeMapWide(1, false));
+        }
     }
 }

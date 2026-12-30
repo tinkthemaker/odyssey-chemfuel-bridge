@@ -198,12 +198,69 @@ namespace OdysseyChemfuelBridge.Core
 
             return safeCost * (safePhys / safeDesired);
         }
+
+        public static ConsumptionPriority ResolvePriority(int overrideValue, ConsumptionPriority globalDefault)
+        {
+            return overrideValue >= 0 && Enum.IsDefined(typeof(ConsumptionPriority), overrideValue)
+                ? (ConsumptionPriority)overrideValue
+                : globalDefault;
+        }
+
+        public static bool ResolveIncludeMapWide(int overrideValue, bool globalDefault)
+        {
+            return overrideValue switch
+            {
+                0 => false,
+                1 => true,
+                _ => globalDefault
+            };
+        }
+
+        /// <summary>
+        /// Plans a deterministic one-click top-up transfer from connected pipe storages into onboard
+        /// physical tanks in order, capping each tank at its deficit and total at pipeAvailable.
+        /// </summary>
+        public static TankTopUpPlan PlanTankTopUp(IReadOnlyList<float> tankDeficits, float pipeAvailable)
+        {
+            float remaining = SanitizeNonNegative(pipeAvailable);
+            if (tankDeficits == null || tankDeficits.Count == 0)
+                return new TankTopUpPlan(Array.Empty<float>(), 0f);
+
+            var transfers = new float[tankDeficits.Count];
+            float total = 0f;
+            for (int i = 0; i < tankDeficits.Count; i++)
+            {
+                if (remaining <= Epsilon)
+                    break;
+                float deficit = SanitizeNonNegative(tankDeficits[i]);
+                if (deficit <= Epsilon)
+                    continue;
+                float amount = Math.Min(deficit, remaining);
+                transfers[i] = amount;
+                total += amount;
+                remaining = Math.Max(0f, remaining - amount);
+            }
+
+            return new TankTopUpPlan(transfers, total);
+        }
     }
 
     /// <summary>
     /// Strict guard ensuring legacy &lt;fuel&gt; XML migration executes only during LoadingVars
     /// on vanilla chemfuel tank definitions, never during Saving or on unrelated PipeSystem storages.
     /// </summary>
+    public readonly struct TankTopUpPlan
+    {
+        public readonly float[] Transfers;
+        public readonly float TotalTransfer;
+
+        public TankTopUpPlan(float[] transfers, float totalTransfer)
+        {
+            Transfers = transfers ?? Array.Empty<float>();
+            TotalTransfer = totalTransfer;
+        }
+    }
+
     public static class LegacyMigrationGuard
     {
         public static bool IsTargetTankDef(string defName)

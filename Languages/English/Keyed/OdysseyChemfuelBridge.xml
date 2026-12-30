@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <OCB_SettingsCategory>Odyssey-Chemfuel Bridge</OCB_SettingsCategory>
-  <OCB_ConsumptionPriority>Fuel consumption priority</OCB_ConsumptionPriority>
+  <OCB_ConsumptionPriority>Default fuel draw priority</OCB_ConsumptionPriority>
   <OCB_Priority_PipeFirst>Pipe network first</OCB_Priority_PipeFirst>
-  <OCB_Priority_PhysicalTanksFirst>Physical tanks first</OCB_Priority_PhysicalTanksFirst>
+  <OCB_Priority_PhysicalTanksFirst>Onboard tanks first</OCB_Priority_PhysicalTanksFirst>
   <OCB_Priority_Proportional>Proportional across both pools</OCB_Priority_Proportional>
-  <OCB_IncludeMapWide>Include map-wide connected pipe storages</OCB_IncludeMapWide>
-  <OCB_IncludeMapWideDesc>When disabled, only counts VCHE_ChemfuelNet storages standing on valid gravship substructure. When enabled, counts all storages on the connected map pipe network.</OCB_IncludeMapWideDesc>
-  <OCB_AtomicConsumption>Atomic fuel consumption</OCB_AtomicConsumption>
-  <OCB_AtomicConsumptionDesc>Refuse partial fuel draining if combined physical and pipe fuel cannot cover the launch cost.</OCB_AtomicConsumptionDesc>
-  <OCB_MigrateLegacyFuel>Migrate legacy tank &lt;fuel&gt; XML on load</OCB_MigrateLegacyFuel>
-  <OCB_MigrateLegacyFuelDesc>One-way LoadingVars import strictly for vanilla ChemfuelTank and LargeChemfuelTank. Never writes tags during saving or on unrelated PipeSystem storages.</OCB_MigrateLegacyFuelDesc>
+  <OCB_PriorityShort_Pipe>Pipe first</OCB_PriorityShort_Pipe>
+  <OCB_PriorityShort_Tanks>Tanks first</OCB_PriorityShort_Tanks>
+  <OCB_PriorityShort_Proportional>Proportional</OCB_PriorityShort_Proportional>
+  <OCB_IncludeMapWide>Include map-wide connected pipe storages by default</OCB_IncludeMapWide>
+  <OCB_IncludeMapWideDesc>When off, only chemfuel pipe tanks built on gravship substructure count. When on, any connected chemfuel pipe storage on the map counts. You can also toggle this per engine.</OCB_IncludeMapWideDesc>
+  <OCB_AtomicConsumption>Prevent partial fuel drain on shortfall</OCB_AtomicConsumption>
+  <OCB_AtomicConsumptionDesc>Leave tanks and pipes untouched if their combined fuel cannot cover the full launch cost.</OCB_AtomicConsumptionDesc>
+  <OCB_MigrateLegacyFuel>Import older saved fuel values on vanilla tanks</OCB_MigrateLegacyFuel>
+  <OCB_MigrateLegacyFuelDesc>Moves leftover fuel values from older saves into vanilla chemfuel tanks on load without affecting other pipe networks.</OCB_MigrateLegacyFuelDesc>
   <OCB_VerboseLogging>Verbose diagnostic logging</OCB_VerboseLogging>
+  <OCB_InspectPool>Fuel pool: {0} onboard + {1} piped ({2} / {3}) — {4}</OCB_InspectPool>
+  <OCB_InspectNoPipe>Fuel pool: no connected chemfuel pipe tanks in range</OCB_InspectNoPipe>
+  <OCB_GizmoDrawModeLabel>Draw: {0}</OCB_GizmoDrawModeLabel>
+  <OCB_GizmoDrawModeDescGlobal>Following global draw mode ({0}). Click to cycle an override for this gravship engine.</OCB_GizmoDrawModeDescGlobal>
+  <OCB_GizmoDrawModeDescOverride>Override active for this gravship engine ({0}). Click to cycle or return to the global setting.</OCB_GizmoDrawModeDescOverride>
+  <OCB_GizmoMapWideLabel>Map-wide pipes</OCB_GizmoMapWideLabel>
+  <OCB_GizmoMapWideDesc>When active, this engine can draw from chemfuel pipe storages anywhere on the map instead of only tanks built on gravship substructure.</OCB_GizmoMapWideDesc>
+  <OCB_GizmoTopUpLabel>Top up tanks</OCB_GizmoTopUpLabel>
+  <OCB_GizmoTopUpDesc>Fill onboard physical chemfuel tanks from connected chemfuel pipe storages before launching.</OCB_GizmoTopUpDesc>
+  <OCB_GizmoTopUpDisabledFull>Onboard tanks are already full.</OCB_GizmoTopUpDisabledFull>
+  <OCB_GizmoTopUpDisabledEmpty>No connected pipe fuel available to transfer.</OCB_GizmoTopUpDisabledEmpty>
+  <OCB_MsgTopUpDone>Transferred {0} chemfuel from pipe network into onboard tanks.</OCB_MsgTopUpDone>
 </LanguageData>

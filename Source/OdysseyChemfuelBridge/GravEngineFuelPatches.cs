@@ -34,11 +34,10 @@ namespace OdysseyChemfuelBridge
             public bool DrawPipeInPostfix;
         }
 
-        private static (float Stored, float Capacity, HashSet<int> TankIds) CollectPhysicalTanks(Building_GravEngine engine)
+        internal static List<CompRefuelable> CollectPhysicalTankComps(Building_GravEngine engine, out HashSet<int> tankIds)
         {
-            float stored = 0f;
-            float capacity = 0f;
-            var ids = new HashSet<int>();
+            var result = new List<CompRefuelable>();
+            tankIds = new HashSet<int>();
 
             List<CompGravshipFacility> comps = engine.GravshipComponents;
             for (int i = 0; i < comps.Count; i++)
@@ -51,15 +50,28 @@ namespace OdysseyChemfuelBridge
                 if (refuelable == null)
                     continue;
 
-                ids.Add(fac.parent.thingIDNumber);
-                stored += GravFuelAggregator.SanitizeNonNegative(refuelable.Fuel);
-                capacity += GravFuelAggregator.SanitizeNonNegative(refuelable.Props.fuelCapacity);
+                tankIds.Add(fac.parent.thingIDNumber);
+                result.Add(refuelable);
+            }
+
+            return result;
+        }
+
+        internal static (float Stored, float Capacity, HashSet<int> TankIds) CollectPhysicalTanks(Building_GravEngine engine)
+        {
+            float stored = 0f;
+            float capacity = 0f;
+            List<CompRefuelable> tanks = CollectPhysicalTankComps(engine, out HashSet<int> ids);
+            for (int i = 0; i < tanks.Count; i++)
+            {
+                stored += GravFuelAggregator.SanitizeNonNegative(tanks[i].Fuel);
+                capacity += GravFuelAggregator.SanitizeNonNegative(tanks[i].Props.fuelCapacity);
             }
 
             return (stored, capacity, ids);
         }
 
-        private static List<ResolvedPipeStorage> FilterEligiblePipeStorages(
+        internal static List<ResolvedPipeStorage> FilterEligiblePipeStorages(
             Building_GravEngine engine,
             HashSet<int> physicalTankIds,
             bool includeMapWide,
@@ -84,6 +96,13 @@ namespace OdysseyChemfuelBridge
             return filtered;
         }
 
+        internal static FuelPoolSnapshot GetLiveSnapshot(Building_GravEngine engine, bool includeMapWide)
+        {
+            var physical = CollectPhysicalTanks(engine);
+            FilterEligiblePipeStorages(engine, physical.TankIds, includeMapWide, out List<PipeStorageEntry> entries);
+            return GravFuelAggregator.Aggregate(physical.Stored, physical.Capacity, physical.TankIds, entries, includeMapWide);
+        }
+
         [HarmonyPatch(typeof(Building_GravEngine), nameof(Building_GravEngine.TotalFuel), MethodType.Getter)]
         [HarmonyPostfix]
         public static void TotalFuel_Postfix(Building_GravEngine __instance, ref float __result)
@@ -95,10 +114,12 @@ namespace OdysseyChemfuelBridge
             }
             if (s_suppressPipeInTotalFuel || __instance == null || !PipeNetReflectionAdapter.IsAvailable)
                 return;
-            if (__instance.TryGetComp<CompGravPipeBridge>() == null)
+
+            CompGravPipeBridge bridge = __instance.TryGetComp<CompGravPipeBridge>();
+            if (bridge == null)
                 return;
 
-            bool includeMapWide = ChemfuelBridgeMod.Settings?.includeMapWidePipeStorages ?? false;
+            bool includeMapWide = bridge.EffectiveIncludeMapWide;
             var physical = CollectPhysicalTanks(__instance);
             FilterEligiblePipeStorages(__instance, physical.TankIds, includeMapWide, out List<PipeStorageEntry> entries);
             FuelPoolSnapshot snap = GravFuelAggregator.Aggregate(__result, physical.Capacity, physical.TankIds, entries, includeMapWide);
@@ -111,10 +132,12 @@ namespace OdysseyChemfuelBridge
         {
             if (__instance == null || !PipeNetReflectionAdapter.IsAvailable)
                 return;
-            if (__instance.TryGetComp<CompGravPipeBridge>() == null)
+
+            CompGravPipeBridge bridge = __instance.TryGetComp<CompGravPipeBridge>();
+            if (bridge == null)
                 return;
 
-            bool includeMapWide = ChemfuelBridgeMod.Settings?.includeMapWidePipeStorages ?? false;
+            bool includeMapWide = bridge.EffectiveIncludeMapWide;
             var physical = CollectPhysicalTanks(__instance);
             FilterEligiblePipeStorages(__instance, physical.TankIds, includeMapWide, out List<PipeStorageEntry> entries);
             FuelPoolSnapshot snap = GravFuelAggregator.Aggregate(physical.Stored, __result, physical.TankIds, entries, includeMapWide);
@@ -130,15 +153,17 @@ namespace OdysseyChemfuelBridge
 
             if (__instance == null || !__instance.Spawned || __instance.Map == null || !PipeNetReflectionAdapter.IsAvailable)
                 return true;
-            if (__instance.TryGetComp<CompGravPipeBridge>() == null)
+
+            CompGravPipeBridge bridge = __instance.TryGetComp<CompGravPipeBridge>();
+            if (bridge == null)
                 return true;
             if (!GravshipUtility.TryGetPathFuelCost(__instance.Map.Tile, tile, out float cost, out _))
                 return true;
 
             ChemfuelBridgeSettings settings = ChemfuelBridgeMod.Settings;
-            bool includeMapWide = settings?.includeMapWidePipeStorages ?? false;
+            bool includeMapWide = bridge.EffectiveIncludeMapWide;
             bool atomic = settings?.atomicConsumption ?? true;
-            ConsumptionPriority priority = settings?.consumptionPriority ?? ConsumptionPriority.PipeFirst;
+            ConsumptionPriority priority = bridge.EffectivePriority;
 
             var physical = CollectPhysicalTanks(__instance);
             List<ResolvedPipeStorage> eligible = FilterEligiblePipeStorages(__instance, physical.TankIds, includeMapWide, out List<PipeStorageEntry> entries);
